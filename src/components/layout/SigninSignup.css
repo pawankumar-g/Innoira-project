@@ -1,0 +1,189 @@
+/* --- THEME VARIABLES --- */
+:root {
+  --bg-color: #faf5f5;
+  --text-color: #000000;
+  --input-border: #999;
+  --btn-bg: #6c63ff;
+  --btn-hover: #4b44d3;
+  --panel-bg: linear-gradient(135deg, #3028c9, #2519b0);
+}
+
+.page.dark {
+  --bg-color: #210202;
+  --text-color: #f5f5f5;
+  --input-border: #bbb;
+  --btn-bg: #07032d;
+  --btn-hover: #6c63ff;
+  --panel-bg: linear-gradient(135deg, #0d0844, #0e0e66);
+}
+
+/* --- Global --- */
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg-color);
+  transition: background 0.4s;
+  font-family: Arial, sans-serif;
+}
+
+/* --- Theme Toggle Button --- */
+.toggle-theme {
+  position: absolute;
+  top: 90px;
+  right: 70px;
+  background: var(--btn-bg);
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-theme:hover {
+  background: var(--btn-hover);
+}
+
+/* --- Container --- */
+.container {
+  width: 960px;
+  height: 620px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  transition: 0.8s ease-in-out, background 0.4s, color 0.4s;
+}
+
+/* --- Forms --- */
+.form-box {
+  width: 50%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: 0.6s;
+}
+
+.form-box h2 {
+  margin-bottom: 15px;
+  font-size: 32px;
+}
+
+.input-box {
+  position: relative;
+  margin: 15px 0;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 2px solid var(--input-border);
+  outline: none;
+  font-size: 18px;
+  background: transparent;
+  color: var(--text-color);
+}
+
+.input-box label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 12px 0;
+  color: var(--input-border);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+  transform: translateY(-24px);
+  font-size: 16px;
+  color: var(--btn-bg);
+}
+
+/* --- Buttons --- */
+.btn {
+  background: var(--btn-bg);
+  color: #fff;
+  border: none;
+  padding: 15px 40px;
+  margin-top: 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn.white {
+  background: #fff;
+  color: var(--btn-bg);
+  border: 1px solid var(--btn-bg);
+}
+
+.btn.white:hover {
+  background: var(--btn-bg);
+  color: #fff;
+}
+
+/* --- Panel --- */
+.color-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--panel-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  transition: 0.8s ease-in-out;
+}
+
+.container.sign-up-mode .color-panel {
+  transform: translateX(-100%);
+}
+
+/* --- Social Login --- */
+.social-login {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 18px 0;
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  font-size: 18px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #fff;
+  transition: 0.3s;
+}
+
+.social-btn:hover {
+  transform: scale(1.1);
+}
+
+.social-btn.google { color: #db4437; border-color: #db4437; }
+.social-btn.facebook { color: #4267B2; border-color: #4267B2; }
+.social-btn.linkedin { color: #0e76a8; border-color: #0e76a8; }
+.social-btn.github { color: #333; border-color: #333; }
